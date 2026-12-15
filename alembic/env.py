@@ -8,6 +8,7 @@ from alembic import context
 from dotenv import load_dotenv
 import os
 from app.db.database import Base
+import app.models
 
 load_dotenv()
 
