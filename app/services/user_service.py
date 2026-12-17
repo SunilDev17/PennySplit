@@ -1,4 +1,4 @@
-from sqlalchemy import select
+from sqlalchemy import select,or_
 from sqlalchemy.orm import Session
 
 from app.models.user import User
@@ -7,8 +7,10 @@ from app.core.security import hash_password
 
 def create_user(db:Session,user_data:UserCreate)->User:
     statement=select(User).where(
-        (User.username == user_data.username) |
-        (User.email == user_data.email)
+        or_(
+            User.username == user_data.username,
+            User.email == user_data.email
+        )
     ).limit(1)
     existing_user=db.scalar(statement)
 
