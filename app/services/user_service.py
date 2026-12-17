@@ -1,3 +1,4 @@
+from sqlalchemy import select
 from sqlalchemy.orm import Session
 
 from app.models.user import User
@@ -5,10 +6,11 @@ from app.schemas.user import UserCreate
 from app.core.security import hash_password
 
 def create_user(db:Session,user_data:UserCreate)->User:
-    existing_user=db.query(User).filter(
-        (User.username==user_data.username)|
-        (User.email==user_data.email)
-    ).first()
+    statement=select(User).where(
+        (User.username == user_data.username) |
+        (User.email == user_data.email)
+    ).limit(1)
+    existing_user=db.scalar(statement)
 
     if existing_user:
         if existing_user.username==user_data.username:
